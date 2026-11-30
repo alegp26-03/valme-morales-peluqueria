@@ -1,0 +1,350 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salón de Peluquería Valme Morales · Dos Hermanas (propuesta de diseño)</title>
+<meta name="description" content="Propuesta de diseño para Salón de Peluquería Valme Morales, Av. de España 56, Dos Hermanas. Reserva tu cita por WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3A2530">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flor" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M24 44V22"/><path d="M24 30c-6-1-9-5-9-10 5 0 9 3 9 10Z"/><path d="M24 26c6-1 9-5 9-10-5 0-9 3-9 10Z"/><circle cx="24" cy="12" r="4"/><path d="M24 8c0-3 2-5 4-5M24 8c0-3-2-5-4-5"/></g></symbol>
+  <symbol id="estrella" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.1 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8Z"/></symbol>
+  <symbol id="whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+</svg>
+
+<div class="aviso-proto" role="note">Propuesta de diseño · los precios, las fotos y algunos textos son de prueba</div>
+
+<header class="cabecera" id="cabecera">
+  <a class="logo" href="#inicio" aria-label="Valme Morales, inicio">
+    <svg class="flor"><use href="#flor"/></svg>
+    <span><b>Valme Morales</b><small>Salón de Peluquería</small></span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="#servicios">Servicios</a>
+    <a href="#novias">Novias y eventos</a>
+    <a href="#antes-despues">Antes y después</a>
+    <a href="#opiniones">Opiniones</a>
+    <a href="#regalo">Regala</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <a class="boton boton-chico" href="#reservar" data-reservar>Reservar</a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</header>
+
+<main id="inicio">
+
+<!-- PORTADA -->
+<section class="hero">
+  <img class="hero-foto" src="fotos/hero.jpg" alt="Melena larga con ondas color caramelo" fetchpriority="high">
+  <div class="hero-velo"></div>
+  <div class="contenedor hero-cuerpo">
+    <div class="hero-texto reveal">
+      <p class="sobretitulo"><span class="punto" id="estadoPunto"></span><span id="estadoTexto">Peluquería en Dos Hermanas</span></p>
+      <h1>Tu pelo,<br><em>a tu manera.</em></h1>
+      <p class="lead">Corte, color y peinados con cariño y buen ojo. Pide tu cita en un minuto y confirmamos por WhatsApp.</p>
+      <div class="hero-botones">
+        <a class="boton" href="#reservar" data-reservar>Reservar cita</a>
+        <a class="boton boton-claro" href="#servicios">Ver servicios</a>
+      </div>
+      <p class="valoracion"><span class="estrellas" aria-hidden="true"><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg></span> <b>4,7</b> en Google · más de 40 opiniones</p>
+    </div>
+    <aside class="huecos reveal" aria-label="Próximos huecos">
+      <h2>Próximos huecos</h2>
+      <p class="huecos-sub">Toca uno y reserva</p>
+      <div id="huecosLista" class="huecos-lista"></div>
+      <a class="enlace-flecha" href="#reservar" data-reservar>Ver todos los días →</a>
+    </aside>
+  </div>
+</section>
+
+<!-- CINTA -->
+<div class="cinta" aria-hidden="true"><div class="cinta-pista">
+  <span>Corte</span><i>✿</i><span>Color</span><i>✿</i><span>Mechas</span><i>✿</i><span>Peinados</span><i>✿</i><span>Recogidos de novia</span><i>✿</i><span>Tratamientos</span><i>✿</i>
+  <span>Corte</span><i>✿</i><span>Color</span><i>✿</i><span>Mechas</span><i>✿</i><span>Peinados</span><i>✿</i><span>Recogidos de novia</span><i>✿</i><span>Tratamientos</span><i>✿</i>
+</div></div>
+
+<!-- ELIGE TU ESTILO -->
+<section class="seccion" id="estilo">
+  <div class="contenedor">
+    <header class="titulo-seccion reveal">
+      <svg class="flor"><use href="#flor"/></svg>
+      <p class="sobretitulo">Para empezar</p>
+      <h2>¿Qué estilo va contigo?</h2>
+      <p>Elige el que más se parezca a lo que buscas y te enseñamos los servicios que mejor encajan.</p>
+    </header>
+    <div class="estilos">
+      <button class="tarjeta-estilo reveal" data-estilo="natural"><img src="fotos/estilo-natural.jpg" alt="" loading="lazy"><span class="et"><b>Natural y luminoso</b><small>Mechas suaves, brillo, mantenimiento fácil</small></span></button>
+      <button class="tarjeta-estilo reveal" data-estilo="cobrizo"><img src="fotos/estilo-cobrizo.jpg" alt="" loading="lazy"><span class="et"><b>Cálido y con carácter</b><small>Cobrizos, caobas y color con intención</small></span></button>
+      <button class="tarjeta-estilo reveal" data-estilo="elegante"><img src="fotos/estilo-elegante.jpg" alt="" loading="lazy"><span class="et"><b>Elegante para eventos</b><small>Recogidos, bodas, comuniones, fiestas</small></span></button>
+      <button class="tarjeta-estilo reveal" data-estilo="fresco"><img src="fotos/estilo-fresco.jpg" alt="" loading="lazy"><span class="et"><b>Fresco y de diario</b><small>Corte, ondas y peinados que duran</small></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="seccion seccion-crema" id="servicios">
+  <div class="contenedor">
+    <header class="titulo-seccion reveal">
+      <p class="sobretitulo">Carta de servicios</p>
+      <h2>Servicios y precios</h2>
+      <p class="nota-proto">Precios de prueba, solo para la propuesta.</p>
+    </header>
+    <div class="filtros reveal" id="filtros" role="tablist" aria-label="Categorías"></div>
+    <div class="servicios" id="serviciosLista"></div>
+    <p class="centrado reveal"><a class="boton" href="#reservar" data-reservar>Reservar cita</a></p>
+  </div>
+</section>
+
+<!-- MÉTODO -->
+<section class="seccion" id="metodo">
+  <div class="contenedor dos-col">
+    <div class="foto-marco reveal"><img src="fotos/salon.jpg" alt="Peluquera trabajando con una clienta en un salón luminoso" loading="lazy"></div>
+    <div class="reveal">
+      <svg class="flor"><use href="#flor"/></svg>
+      <p class="sobretitulo">Cómo trabajamos</p>
+      <h2>Primero te escuchamos.<br><em>Después, las tijeras.</em></h2>
+      <ol class="pasos">
+        <li><b>Charlamos</b><span>Qué te gusta, qué no, cómo te peinas a diario y cuánto tiempo quieres dedicarle.</span></li>
+        <li><b>Diagnóstico</b><span>Miramos tu pelo, tu tono de piel y tu historial de color antes de decidir nada.</span></li>
+        <li><b>A tu medida</b><span>Te explicamos el resultado, el tiempo y el precio antes de empezar.</span></li>
+        <li><b>Te lo llevas a casa</b><span>Consejos para que lo peines tú sola y lo mantengas más tiempo.</span></li>
+      </ol>
+      <a class="boton" href="#reservar" data-reservar>Pedir diagnóstico</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARACIÓN HONESTA -->
+<section class="seccion seccion-oscura" id="comparar">
+  <div class="contenedor">
+    <header class="titulo-seccion reveal">
+      <p class="sobretitulo">Seamos claras</p>
+      <h2>El color barato… y el color bien hecho</h2>
+    </header>
+    <div class="comparacion">
+      <article class="reveal">
+        <h3>La opción más barata</h3>
+        <ul>
+          <li>Sin diagnóstico previo</li>
+          <li>Tono genérico para todas</li>
+          <li>Riesgo de daño y de corregirlo después</li>
+          <li>Precio final que sube con los arreglos</li>
+        </ul>
+      </article>
+      <article class="destacada reveal">
+        <h3>El trabajo hecho en el salón</h3>
+        <ul>
+          <li>Diagnóstico de tu pelo antes de empezar</li>
+          <li>Color pensado para tu tono y tu estilo de vida</li>
+          <li>Productos profesionales y protección del cabello</li>
+          <li>Te decimos el precio antes de empezar</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ANTES Y DESPUÉS -->
+<section class="seccion" id="antes-despues">
+  <div class="contenedor estrecho">
+    <header class="titulo-seccion reveal">
+      <svg class="flor"><use href="#flor"/></svg>
+      <p class="sobretitulo">Resultados reales</p>
+      <h2>Antes y después</h2>
+      <p>Mismo pelo, misma luz, sin filtros ni retoques. Arrastra para comparar.</p>
+      <p class="nota-proto">Imagen de ejemplo: aquí irán los trabajos de Valme.</p>
+    </header>
+    <div class="comparador reveal" id="comparador">
+      <img class="cmp-despues" src="fotos/ondas.jpg" alt="Después: ondas brillantes y color rico">
+      <div class="cmp-antes-caja" id="cmpAntes"><img class="cmp-antes" src="fotos/ondas.jpg" alt="Antes: cabello apagado" aria-hidden="true"></div>
+      <span class="cmp-etq cmp-etq-a">Antes</span><span class="cmp-etq cmp-etq-d">Después</span>
+      <div class="cmp-asa" id="cmpAsa"><span></span></div>
+      <input type="range" min="0" max="100" value="50" id="cmpRango" aria-label="Comparar antes y después">
+    </div>
+  </div>
+</section>
+
+<!-- NOVIAS Y EVENTOS -->
+<section class="seccion seccion-rosa" id="novias">
+  <div class="contenedor">
+    <header class="titulo-seccion reveal">
+      <svg class="flor"><use href="#flor"/></svg>
+      <p class="sobretitulo">Novias y eventos</p>
+      <h2>Para el día en que todas las miradas…</h2>
+      <p>Bodas, comuniones, bautizos, fiestas. Con prueba previa para que llegues tranquila.</p>
+    </header>
+    <div class="mosaico">
+      <figure class="reveal m1"><img src="fotos/novia-flores.jpg" alt="Recogido suelto con florecillas" loading="lazy"></figure>
+      <figure class="reveal m2"><img src="fotos/novia-perlas.jpg" alt="Recogido con adorno de perlas" loading="lazy"></figure>
+      <figure class="reveal m3"><img src="fotos/novia-velo.jpg" alt="Recogido de novia con velo" loading="lazy"></figure>
+      <figure class="reveal m4"><img src="fotos/novia-recogido.jpg" alt="Moño cobrizo trenzado" loading="lazy"></figure>
+    </div>
+    <p class="centrado reveal"><button class="boton" data-wa="Hola Valme, quiero información para un peinado de novia o evento." type="button"><svg class="ico"><use href="#whatsapp"/></svg> Pedir cita de prueba de peinado</button></p>
+  </div>
+</section>
+
+<!-- MARCAS -->
+<section class="marcas" aria-label="Marcas con las que trabajamos">
+  <div class="contenedor">
+    <p class="sobretitulo">Trabajamos con productos profesionales</p>
+    <div class="marcas-fila"><span>Marca 1</span><span>Marca 2</span><span>Marca 3</span><span>Marca 4</span></div>
+    <p class="nota-proto">Aquí irán los logos de las marcas que use Valme (por confirmar).</p>
+  </div>
+</section>
+
+<!-- OPINIONES -->
+<section class="seccion" id="opiniones">
+  <div class="contenedor">
+    <header class="titulo-seccion reveal">
+      <p class="sobretitulo">Lo que dicen ellas</p>
+      <h2>4,7 sobre 5 en Google</h2>
+      <p class="estrellas grandes" aria-label="4,7 estrellas"><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg></p>
+    </header>
+    <div class="opiniones">
+      <blockquote class="reveal"><p>«El precio muy razonable y la atención excelente.»</p><footer>Clienta · Google</footer></blockquote>
+      <blockquote class="reveal"><p>«Súper contenta con la profesional. Muy agradable y alegre.»</p><footer>Clienta · Google</footer></blockquote>
+      <blockquote class="reveal"><p>«Profesional donde las haya, buen trato, puntual y muy buen servicio.»</p><footer>Clienta · Google</footer></blockquote>
+    </div>
+    <p class="nota-proto centrado">Extractos de opiniones públicas en Google. Se mostrarán con permiso de la clienta.</p>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="seccion seccion-crema" id="equipo">
+  <div class="contenedor dos-col inversa">
+    <div class="reveal">
+      <p class="sobretitulo">Conócenos</p>
+      <h2>Un salón de barrio,<br><em>con trato de casa.</em></h2>
+      <p>Aquí no hay prisas ni caras largas: hay una silla, buena conversación y un pelo que sales deseando enseñar. Esta sección se completará con la historia real de Valme y sus fotos.</p>
+      <ul class="datos">
+        <li>✓ Pago con tarjeta</li>
+        <li>✓ Entrada accesible y baño adaptado</li>
+        <li>✓ Reserva por WhatsApp o teléfono</li>
+      </ul>
+    </div>
+    <div class="foto-marco reveal"><img src="fotos/equipo.jpg" alt="Peluquera secando el cabello de una clienta" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- REGALO -->
+<section class="seccion" id="regalo">
+  <div class="contenedor">
+    <header class="titulo-seccion reveal">
+      <svg class="flor"><use href="#flor"/></svg>
+      <p class="sobretitulo">Para sorprender</p>
+      <h2>Regala un día bonito</h2>
+      <p>Tarjeta regalo para cualquier servicio. Se la damos en mano o se la preparamos para enviar.</p>
+    </header>
+    <div class="regalos">
+      <button class="tarjeta-regalo reveal" data-regalo="20" type="button"><small>Tarjeta regalo</small><b>20 €</b><span>Un corte o un peinado</span></button>
+      <button class="tarjeta-regalo reveal" data-regalo="40" type="button"><small>Tarjeta regalo</small><b>40 €</b><span>Color y brillo</span></button>
+      <button class="tarjeta-regalo reveal" data-regalo="60" type="button"><small>Tarjeta regalo</small><b>60 €</b><span>Mechas o tratamiento</span></button>
+      <button class="tarjeta-regalo reveal" data-regalo="0" type="button"><small>Tarjeta regalo</small><b>Tú eliges</b><span>Importe a tu medida</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="seccion seccion-crema" id="galeria">
+  <div class="contenedor">
+    <header class="titulo-seccion reveal">
+      <p class="sobretitulo">Nuestro día a día</p>
+      <h2>Inspírate</h2>
+      <p class="nota-proto">Fotos de ejemplo. Cuando Valme tenga Instagram, aquí se mostrarán sus publicaciones.</p>
+    </header>
+    <div class="galeria">
+      <img class="reveal" src="fotos/galeria-1.jpg" alt="Recogido cobrizo" loading="lazy">
+      <img class="reveal" src="fotos/galeria-2.jpg" alt="Melena cobriza" loading="lazy">
+      <img class="reveal" src="fotos/galeria-3.jpg" alt="Retrato con melena rubia" loading="lazy">
+      <img class="reveal" src="fotos/galeria-4.jpg" alt="Cabello castaño suelto" loading="lazy">
+      <img class="reveal" src="fotos/galeria-5.jpg" alt="Herramientas de peluquería" loading="lazy">
+      <img class="reveal" src="fotos/galeria-6.jpg" alt="Interior de un salón" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- PREGUNTAS -->
+<section class="seccion" id="preguntas">
+  <div class="contenedor estrecho">
+    <header class="titulo-seccion reveal"><p class="sobretitulo">Dudas</p><h2>Preguntas frecuentes</h2></header>
+    <div class="faq reveal">
+      <details><summary>¿Cómo reservo?</summary><p>Elige servicio, día y hora aquí abajo y te abrimos WhatsApp con el mensaje ya escrito. Valme te confirma. También puedes llamar al 685 30 06 27.</p></details>
+      <details><summary>¿Se paga al reservar?</summary><p>No. Se paga en el salón al terminar. Aceptamos tarjeta.</p></details>
+      <details><summary>¿Cuánto tarda un servicio de color?</summary><p>Depende del trabajo: un color de raíz, hora y media; unas mechas, entre dos y tres horas. En la carta verás la duración aproximada de cada uno.</p></details>
+      <details><summary>¿Hacéis prueba de peinado de novia?</summary><p>Sí, con cita previa. Pídela por WhatsApp desde la sección de novias.</p></details>
+      <details><summary>¿Hay acceso para silla de ruedas?</summary><p>Sí, la entrada es accesible y hay baño adaptado.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVA -->
+<section class="seccion seccion-oscura reserva" id="reservar">
+  <div class="contenedor estrecho">
+    <header class="titulo-seccion reveal">
+      <svg class="flor"><use href="#flor"/></svg>
+      <p class="sobretitulo">Tu cita</p>
+      <h2>Reserva en 1 minuto</h2>
+      <p>Te abrimos WhatsApp con el mensaje preparado; Valme confirma la hora.</p>
+    </header>
+    <div class="reserva-caja reveal">
+      <div class="paso"><h3><span>1</span> ¿Qué te hacemos?</h3><div id="rServicios" class="chips"></div></div>
+      <div class="paso"><h3><span>2</span> ¿Qué día?</h3><div id="rDias" class="chips chips-dias"></div></div>
+      <div class="paso"><h3><span>3</span> ¿A qué hora?</h3><div id="rHoras" class="chips chips-horas"></div></div>
+      <div class="paso"><h3><span>4</span> ¿Cómo te llamas?</h3>
+        <input id="rNombre" type="text" placeholder="Tu nombre" autocomplete="given-name" maxlength="40">
+        <textarea id="rNota" rows="2" placeholder="¿Algo que debamos saber? (opcional)" maxlength="200"></textarea>
+      </div>
+      <p class="resumen" id="rResumen" aria-live="polite">Elige un servicio para empezar.</p>
+      <button class="boton boton-ancho" id="rEnviar" type="button" disabled><svg class="ico"><use href="#whatsapp"/></svg> Enviar por WhatsApp</button>
+      <p class="pequeno">Los huecos mostrados son orientativos: la cita queda confirmada cuando Valme te responde.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="seccion" id="contacto">
+  <div class="contenedor dos-col">
+    <div class="reveal">
+      <p class="sobretitulo">Dónde estamos</p>
+      <h2>Ven a vernos</h2>
+      <address>
+        <b>Salón de Peluquería Valme Morales</b><br>
+        Av. de España, 56 · 41704 Dos Hermanas (Sevilla)<br>
+        <a href="tel:+34685300627">685 30 06 27</a>
+      </address>
+      <table class="horario" id="horarioTabla" aria-label="Horario"></table>
+      <p class="botones-fila">
+        <a class="boton" href="tel:+34685300627">Llamar</a>
+        <a class="boton boton-borde" href="https://www.google.com/maps/search/?api=1&query=37.2927582,-5.9233176" target="_blank" rel="noopener">Cómo llegar</a>
+      </p>
+    </div>
+    <div class="mapa reveal">
+      <iframe title="Mapa de situación" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-5.9283%2C37.2898%2C-5.9183%2C37.2958&amp;layer=mapnik&amp;marker=37.2927582%2C-5.9233176"></iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p class="pie-logo"><svg class="flor"><use href="#flor"/></svg> Valme Morales · Salón de Peluquería</p>
+    <p>Av. de España, 56 · Dos Hermanas (Sevilla) · 685 30 06 27</p>
+    <p class="pequeno">Propuesta de diseño en prueba. Precios, textos y fotos de ejemplo; no es la web oficial del salón. Fotos de <a href="fotos/CREDITOS.md">Unsplash</a>.</p>
+  </div>
+</footer>
+
+<a class="wa-flotante" data-wa="Hola Valme, me gustaría reservar una cita." href="#" aria-label="Escribir por WhatsApp"><svg><use href="#whatsapp"/></svg></a>
+<div class="barra-movil"><a class="boton" href="#reservar" data-reservar>Reservar cita</a></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
