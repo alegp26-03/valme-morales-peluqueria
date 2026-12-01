@@ -84,6 +84,10 @@
     io.observe(cmp);
   }
 
+  /* ---------- La barra fija «Reservar» se oculta mientras estás reservando ---------- */
+  const secReserva = $('#reservar');
+  if (secReserva) new IntersectionObserver(([e]) => document.body.classList.toggle('en-reserva', e.isIntersecting), { threshold: 0.25 }).observe(secReserva);
+
   /* ---------- Menú móvil: se cierra con Escape o al tocar fuera ---------- */
   const cerrarMenu = () => { $('#menu').classList.remove('abierto'); $('#burger').setAttribute('aria-expanded', 'false'); };
   document.addEventListener('click', e => { if (!e.target.closest('.cabecera')) cerrarMenu(); });

@@ -2,6 +2,9 @@
    MEJORAS: animaciones, visor de fotos y ajustes responsive
    ====================================================================== */
 
+/* Cifras normales (no antiguas) en los títulos y precios */
+h1,h2,h3,h4,.wz-dia b,.wz-serv .p,.servicio .precio,.tarjeta-regalo b,blockquote p{font-variant-numeric:lining-nums}
+
 /* Las animaciones laterales nunca ensanchan la página */
 main{overflow-x:clip}
 

@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css">
 <link rel="stylesheet" href="css/mejoras.css">
+<link rel="stylesheet" href="css/reserva.css">
 </head>
 <body>
 <div class="progreso" id="progreso" aria-hidden="true"></div>
@@ -298,17 +299,65 @@
       <h2>Reserva en 1 minuto</h2>
       <p>Te abrimos WhatsApp con el mensaje preparado; Valme confirma la hora.</p>
     </header>
-    <div class="reserva-caja reveal">
-      <div class="paso"><h3><span>1</span> ¿Qué te hacemos?</h3><div id="rServicios" class="chips"></div></div>
-      <div class="paso"><h3><span>2</span> ¿Qué día?</h3><div id="rDias" class="chips chips-dias"></div></div>
-      <div class="paso"><h3><span>3</span> ¿A qué hora?</h3><div id="rHoras" class="chips chips-horas"></div></div>
-      <div class="paso"><h3><span>4</span> ¿Cómo te llamas?</h3>
-        <input id="rNombre" type="text" placeholder="Tu nombre" autocomplete="given-name" maxlength="40">
-        <textarea id="rNota" rows="2" placeholder="¿Algo que debamos saber? (opcional)" maxlength="200"></textarea>
-      </div>
-      <p class="resumen" id="rResumen" aria-live="polite">Elige un servicio para empezar.</p>
-      <button class="boton boton-ancho" id="rEnviar" type="button" disabled><svg class="ico"><use href="#whatsapp"/></svg> Enviar por WhatsApp</button>
-      <p class="pequeno">Los huecos mostrados son orientativos: la cita queda confirmada cuando Valme te responde.</p>
+    <div class="wz reveal" id="wz">
+      <ol class="wz-barra" id="wzBarra" aria-label="Pasos de la reserva">
+        <li><button type="button" data-ir="0"><i>1</i><span>Servicio</span></button></li>
+        <li><button type="button" data-ir="1"><i>2</i><span>Día</span></button></li>
+        <li><button type="button" data-ir="2"><i>3</i><span>Hora</span></button></li>
+        <li><button type="button" data-ir="3"><i>4</i><span>Tus datos</span></button></li>
+      </ol>
+      <div class="wz-resumen" id="wzResumen" aria-live="polite"></div>
+
+      <div class="wz-vista" id="wzVista"><div class="wz-pista" id="wzPista">
+
+        <section class="wz-paso" data-paso="0" aria-labelledby="wz-t0">
+          <h3 id="wz-t0" tabindex="-1">¿Qué te hacemos?</h3>
+          <div class="wz-cats" id="wzCats" role="tablist" aria-label="Categorías"></div>
+          <div class="wz-servicios" id="wzServicios"></div>
+        </section>
+
+        <section class="wz-paso" data-paso="1" aria-labelledby="wz-t1">
+          <h3 id="wz-t1" tabindex="-1">¿Qué día te viene bien?</h3>
+          <p class="wz-sub" id="wzSub1"></p>
+          <div class="wz-dias" id="wzDias"></div>
+        </section>
+
+        <section class="wz-paso" data-paso="2" aria-labelledby="wz-t2">
+          <h3 id="wz-t2" tabindex="-1">¿A qué hora?</h3>
+          <p class="wz-sub" id="wzSub2"></p>
+          <div id="wzHoras"></div>
+        </section>
+
+        <section class="wz-paso" data-paso="3" aria-labelledby="wz-t3">
+          <h3 id="wz-t3" tabindex="-1">Casi lista</h3>
+          <div class="wz-ficha" id="wzFicha"></div>
+          <label class="wz-campo">Tu nombre
+            <input id="wzNombre" type="text" placeholder="Por ejemplo, María" autocomplete="given-name" maxlength="40" required>
+          </label>
+          <label class="wz-campo">¿Algo que debamos saber? <small>(opcional)</small>
+            <textarea id="wzNota" rows="2" placeholder="Tono que buscas, alergias, si vas con prisa…" maxlength="200"></textarea>
+          </label>
+          <p class="wz-error" id="wzError" role="alert" hidden></p>
+          <button class="boton boton-ancho" id="wzEnviar" type="button"><svg class="ico"><use href="#whatsapp"/></svg> Confirmar por WhatsApp</button>
+          <p class="pequeno">Se abrirá WhatsApp con tu mensaje ya escrito. La cita queda confirmada cuando Valme te responde.</p>
+        </section>
+
+        <section class="wz-paso wz-fin" data-paso="4" aria-labelledby="wz-t4">
+          <svg class="wz-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg>
+          <h3 id="wz-t4" tabindex="-1">¡Casi hecho!</h3>
+          <p id="wzFinTexto"></p>
+          <div class="wz-ficha" id="wzFichaFin"></div>
+          <div class="wz-acciones">
+            <button class="boton" id="wzWA" type="button"><svg class="ico"><use href="#whatsapp"/></svg> Abrir WhatsApp</button>
+            <button class="boton boton-borde-claro" id="wzIcs" type="button">Añadir al calendario</button>
+            <button class="boton boton-borde-claro" id="wzCopiar" type="button">Copiar mensaje</button>
+          </div>
+          <button class="wz-enlace" id="wzOtra" type="button">Reservar otra cita</button>
+        </section>
+
+      </div></div>
+
+      <div class="wz-pie"><button class="wz-enlace" id="wzAtras" type="button" hidden>← Atrás</button></div>
     </div>
   </div>
 </section>
@@ -350,6 +399,7 @@
 <div class="barra-movil"><a class="boton" href="#reservar" data-reservar>Reservar cita</a></div>
 
 <script src="js/app.js"></script>
+<script src="js/reserva.js"></script>
 <script src="js/efectos.js"></script>
 </body>
 </html>

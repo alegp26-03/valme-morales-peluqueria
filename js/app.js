@@ -134,40 +134,7 @@ function pintarServicios() {
 
 /* ---------- Reserva ---------- */
 const R = { serv: null, dia: null, hora: null };
-function pintarReserva(desdeCambioServicio = false) {
-  $('#rServicios').innerHTML = SERVICIOS.map(s => `<button class="chip ${R.serv === s.id ? 'sel' : ''}" data-s="${s.id}">${s.nombre}<small>${durTxt(s.min)}</small></button>`).join('');
-  const serv = SERVICIOS.find(s => s.id === R.serv);
-  const dias = serv ? diasAbiertos(serv.min) : [];
-  if (desdeCambioServicio && R.dia && !dias.some(d => d.iso === R.dia)) { R.dia = null; R.hora = null; }
-  $('#rDias').innerHTML = serv
-    ? dias.map(d => `<button class="chip ${R.dia === d.iso ? 'sel' : ''}" data-d="${d.iso}"><span>${d.hoy ? 'Hoy' : fmt(d, { weekday: 'short' })}</span><b>${d.d}</b><span>${fmt(d, { month: 'short' })}</span></button>`).join('') || '<p class="vacio">No hay huecos disponibles estos días.</p>'
-    : '<p class="vacio">Primero elige el servicio.</p>';
-  const dia = dias.find(d => d.iso === R.dia);
-  if (dia && R.hora && !dia.hs.includes(R.hora)) R.hora = null;
-  $('#rHoras').innerHTML = dia ? dia.hs.map(h => `<button class="chip ${R.hora === h ? 'sel' : ''}" data-h="${h}">${hora(h)}</button>`).join('') : '<p class="vacio">Elige un día.</p>';
-  pintarResumen(serv, dia);
-}
-function pintarResumen(serv, dia) {
-  const nombre = $('#rNombre').value.trim();
-  let t = 'Elige un servicio para empezar.';
-  if (serv) t = `${serv.nombre}`;
-  if (serv && dia) t += ` · ${etiquetaDia(dia)}`;
-  if (serv && dia && R.hora !== null) t += ` · ${hora(R.hora)}`;
-  if (serv && dia && R.hora !== null && !nombre) t += ' — escribe tu nombre';
-  const caja = $('#rResumen');
-  if (caja.textContent !== t) { caja.textContent = t; caja.classList.remove('nuevo'); void caja.offsetWidth; if (serv) caja.classList.add('nuevo'); }
-  $('#rEnviar').disabled = !(serv && dia && R.hora !== null && nombre);
-}
-function enviarReserva() {
-  const serv = SERVICIOS.find(s => s.id === R.serv);
-  const dia = diasAbiertos(serv.min).find(d => d.iso === R.dia);
-  if (!serv || !dia || R.hora === null) return;
-  const nombre = $('#rNombre').value.trim(); const nota = $('#rNota').value.trim();
-  const cuando = dia.hoy ? 'hoy' : `el ${fmt(dia, { weekday: 'long', day: 'numeric', month: 'long' })}`;
-  abrirWA(`Hola Valme, soy ${nombre}. Quiero reservar: ${serv.nombre} (${durTxt(serv.min)}) ${cuando} a las ${hora(R.hora)}.${nota ? ' ' + nota.replace(/[.!?]*$/, '.') : ''} ¿Te viene bien?`);
-}
-function irAReserva() { $('#reservar').scrollIntoView({ behavior: 'smooth' }); }
-
+function irAReserva() { Reserva.ir(); }
 function pintarHuecosHero() {
   const serv = SERVICIOS.find(s => s.id === 'corte');
   const lista = diasAbiertos(serv.min).slice(0, 3).map(d => ({ d, h: d.hs[0] }));
@@ -178,18 +145,13 @@ function pintarHuecosHero() {
 document.addEventListener('click', e => {
   const t = e.target.closest('button, a'); if (!t) return;
   if (t.dataset.f) { filtro = t.dataset.f; resaltados = []; pintarFiltros(); $('#serviciosLista').classList.add('anim'); pintarServicios(); return; }
-  if (t.dataset.reservarServicio) { R.serv = t.dataset.reservarServicio; R.dia = null; R.hora = null; pintarReserva(); irAReserva(); return; }
+  if (t.dataset.reservarServicio) { R.serv = t.dataset.reservarServicio; R.dia = null; R.hora = null; irAReserva(); return; }
   if (t.dataset.estilo) { resaltados = ESTILOS[t.dataset.estilo]; filtro = 'todos'; pintarFiltros(); $('#serviciosLista').classList.remove('anim'); pintarServicios(); $('#servicios').scrollIntoView({ behavior: 'smooth' }); return; }
-  if (t.dataset.s) { R.serv = t.dataset.s; pintarReserva(true); return; }
-  if (t.dataset.d) { R.dia = t.dataset.d; R.hora = null; pintarReserva(); return; }
-  if (t.dataset.h) { R.hora = +t.dataset.h; pintarReserva(); return; }
-  if (t.dataset.dia) { R.serv = 'corte'; R.dia = t.dataset.dia; R.hora = +t.dataset.hora; pintarReserva(); irAReserva(); return; }
+  if (t.dataset.dia) { R.serv = 'corte'; R.dia = t.dataset.dia; R.hora = +t.dataset.hora; irAReserva(); return; }
   if (t.dataset.wa) { e.preventDefault(); abrirWA(t.dataset.wa); return; }
   if (t.dataset.regalo !== undefined) { const v = +t.dataset.regalo; abrirWA(v ? `Hola Valme, quiero comprar una tarjeta regalo de ${v} €.` : 'Hola Valme, quiero comprar una tarjeta regalo. ¿Qué importes tenéis?'); return; }
-  if (t.id === 'rEnviar') { enviarReserva(); return; }
   if (t.matches('.menu a')) { $('#menu').classList.remove('abierto'); $('#burger').setAttribute('aria-expanded', 'false'); }
 });
-$('#rNombre').addEventListener('input', () => pintarReserva());
 $('#burger').addEventListener('click', () => {
   const ab = $('#menu').classList.toggle('abierto');
   $('#burger').setAttribute('aria-expanded', String(ab));
@@ -208,5 +170,5 @@ const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting
 $$('.reveal').forEach(el => io.observe(el));
 
 /* Arranque */
-pintarFiltros(); pintarServicios(); pintarReserva(); pintarHuecosHero(); pintarEstado(); pintarHorario();
+pintarFiltros(); pintarServicios(); pintarHuecosHero(); pintarEstado(); pintarHorario();
 setInterval(() => { pintarEstado(); pintarHuecosHero(); }, 60000);
