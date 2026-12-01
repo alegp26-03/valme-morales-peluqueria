@@ -124,8 +124,8 @@ function pintarFiltros() {
 }
 function pintarServicios() {
   const lista = SERVICIOS.filter(s => filtro === 'todos' || s.cat === filtro);
-  $('#serviciosLista').innerHTML = lista.map(s => `
-    <article class="servicio ${resaltados.includes(s.id) ? 'resalta' : ''}" data-id="${s.id}">
+  $('#serviciosLista').innerHTML = lista.map((s, n) => `
+    <article class="servicio ${resaltados.includes(s.id) ? 'resalta' : ''}" data-id="${s.id}" style="--i:${n}">
       <img src="fotos/${s.img}.jpg" alt="" loading="lazy">
       <div><h3>${s.nombre}</h3><p>${s.desc}</p></div>
       <div class="precio">${s.precio === null ? 'Consultar' : (s.desde ? 'desde ' : '') + s.precio + ' €'}<small>${durTxt(s.min)}</small><button class="mini" data-reservar-servicio="${s.id}">Reservar</button></div>
@@ -154,7 +154,8 @@ function pintarResumen(serv, dia) {
   if (serv && dia) t += ` · ${etiquetaDia(dia)}`;
   if (serv && dia && R.hora !== null) t += ` · ${hora(R.hora)}`;
   if (serv && dia && R.hora !== null && !nombre) t += ' — escribe tu nombre';
-  $('#rResumen').textContent = t;
+  const caja = $('#rResumen');
+  if (caja.textContent !== t) { caja.textContent = t; caja.classList.remove('nuevo'); void caja.offsetWidth; if (serv) caja.classList.add('nuevo'); }
   $('#rEnviar').disabled = !(serv && dia && R.hora !== null && nombre);
 }
 function enviarReserva() {
@@ -176,9 +177,9 @@ function pintarHuecosHero() {
 /* ---------- Eventos ---------- */
 document.addEventListener('click', e => {
   const t = e.target.closest('button, a'); if (!t) return;
-  if (t.dataset.f) { filtro = t.dataset.f; resaltados = []; pintarFiltros(); pintarServicios(); return; }
+  if (t.dataset.f) { filtro = t.dataset.f; resaltados = []; pintarFiltros(); $('#serviciosLista').classList.add('anim'); pintarServicios(); return; }
   if (t.dataset.reservarServicio) { R.serv = t.dataset.reservarServicio; R.dia = null; R.hora = null; pintarReserva(); irAReserva(); return; }
-  if (t.dataset.estilo) { resaltados = ESTILOS[t.dataset.estilo]; filtro = 'todos'; pintarFiltros(); pintarServicios(); $('#servicios').scrollIntoView({ behavior: 'smooth' }); return; }
+  if (t.dataset.estilo) { resaltados = ESTILOS[t.dataset.estilo]; filtro = 'todos'; pintarFiltros(); $('#serviciosLista').classList.remove('anim'); pintarServicios(); $('#servicios').scrollIntoView({ behavior: 'smooth' }); return; }
   if (t.dataset.s) { R.serv = t.dataset.s; pintarReserva(true); return; }
   if (t.dataset.d) { R.dia = t.dataset.d; R.hora = null; pintarReserva(); return; }
   if (t.dataset.h) { R.hora = +t.dataset.h; pintarReserva(); return; }

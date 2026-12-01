@@ -11,8 +11,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/mejoras.css">
 </head>
 <body>
+<div class="progreso" id="progreso" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="flor" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M24 44V22"/><path d="M24 30c-6-1-9-5-9-10 5 0 9 3 9 10Z"/><path d="M24 26c6-1 9-5 9-10-5 0-9 3-9 10Z"/><circle cx="24" cy="12" r="4"/><path d="M24 8c0-3 2-5 4-5M24 8c0-3-2-5-4-5"/></g></symbol>
@@ -45,8 +47,9 @@
 <section class="hero">
   <img class="hero-foto" src="fotos/hero.jpg" alt="Melena larga con ondas color caramelo" fetchpriority="high">
   <div class="hero-velo"></div>
+  <div class="petalos" aria-hidden="true"><i>✿</i><i>❀</i><i>✿</i><i>❀</i><i>✿</i><i>❀</i><i>✿</i></div>
   <div class="contenedor hero-cuerpo">
-    <div class="hero-texto reveal">
+    <div class="hero-texto">
       <p class="sobretitulo"><span class="punto" id="estadoPunto"></span><span id="estadoTexto">Peluquería en Dos Hermanas</span></p>
       <h1>Tu pelo,<br><em>a tu manera.</em></h1>
       <p class="lead">Corte, color y peinados con cariño y buen ojo. Pide tu cita en un minuto y confirmamos por WhatsApp.</p>
@@ -56,7 +59,7 @@
       </div>
       <p class="valoracion"><span class="estrellas" aria-hidden="true"><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg></span> <b>4,7</b> en Google · más de 40 opiniones</p>
     </div>
-    <aside class="huecos reveal" aria-label="Próximos huecos">
+    <aside class="huecos" aria-label="Próximos huecos">
       <h2>Próximos huecos</h2>
       <p class="huecos-sub">Toca uno y reserva</p>
       <div id="huecosLista" class="huecos-lista"></div>
@@ -106,7 +109,7 @@
 <!-- MÉTODO -->
 <section class="seccion" id="metodo">
   <div class="contenedor dos-col">
-    <div class="foto-marco reveal"><img src="fotos/salon.jpg" alt="Peluquera trabajando con una clienta en un salón luminoso" loading="lazy"></div>
+    <div class="foto-marco reveal" data-anim="izq"><img src="fotos/salon.jpg" alt="Peluquera trabajando con una clienta en un salón luminoso" loading="lazy"></div>
     <div class="reveal">
       <svg class="flor"><use href="#flor"/></svg>
       <p class="sobretitulo">Cómo trabajamos</p>
@@ -162,7 +165,7 @@
       <p>Mismo pelo, misma luz, sin filtros ni retoques. Arrastra para comparar.</p>
       <p class="nota-proto">Imagen de ejemplo: aquí irán los trabajos de Valme.</p>
     </header>
-    <div class="comparador reveal" id="comparador">
+    <div class="comparador reveal" data-anim="zoom" id="comparador">
       <img class="cmp-despues" src="fotos/ondas.jpg" alt="Después: ondas brillantes y color rico">
       <div class="cmp-antes-caja" id="cmpAntes"><img class="cmp-antes" src="fotos/ondas.jpg" alt="Antes: cabello apagado" aria-hidden="true"></div>
       <span class="cmp-etq cmp-etq-a">Antes</span><span class="cmp-etq cmp-etq-d">Después</span>
@@ -205,7 +208,7 @@
   <div class="contenedor">
     <header class="titulo-seccion reveal">
       <p class="sobretitulo">Lo que dicen ellas</p>
-      <h2>4,7 sobre 5 en Google</h2>
+      <h2><span id="cuenta" data-a="4.7">4,7</span> sobre 5 en Google</h2>
       <p class="estrellas grandes" aria-label="4,7 estrellas"><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg></p>
     </header>
     <div class="opiniones">
@@ -230,7 +233,7 @@
         <li>✓ Reserva por WhatsApp o teléfono</li>
       </ul>
     </div>
-    <div class="foto-marco reveal"><img src="fotos/equipo.jpg" alt="Peluquera secando el cabello de una clienta" loading="lazy"></div>
+    <div class="foto-marco reveal" data-anim="der"><img src="fotos/equipo.jpg" alt="Peluquera secando el cabello de una clienta" loading="lazy"></div>
   </div>
 </section>
 
@@ -261,12 +264,12 @@
       <p class="nota-proto">Fotos de ejemplo. Cuando Valme tenga Instagram, aquí se mostrarán sus publicaciones.</p>
     </header>
     <div class="galeria">
-      <img class="reveal" src="fotos/galeria-1.jpg" alt="Recogido cobrizo" loading="lazy">
-      <img class="reveal" src="fotos/galeria-2.jpg" alt="Melena cobriza" loading="lazy">
-      <img class="reveal" src="fotos/galeria-3.jpg" alt="Retrato con melena rubia" loading="lazy">
-      <img class="reveal" src="fotos/galeria-4.jpg" alt="Cabello castaño suelto" loading="lazy">
-      <img class="reveal" src="fotos/galeria-5.jpg" alt="Herramientas de peluquería" loading="lazy">
-      <img class="reveal" src="fotos/galeria-6.jpg" alt="Interior de un salón" loading="lazy">
+      <figure class="reveal"><img src="fotos/galeria-1.jpg" alt="Recogido cobrizo" loading="lazy"></figure>
+      <figure class="reveal"><img src="fotos/galeria-2.jpg" alt="Melena cobriza" loading="lazy"></figure>
+      <figure class="reveal"><img src="fotos/galeria-3.jpg" alt="Retrato con melena rubia" loading="lazy"></figure>
+      <figure class="reveal"><img src="fotos/galeria-4.jpg" alt="Cabello castaño suelto" loading="lazy"></figure>
+      <figure class="reveal"><img src="fotos/galeria-5.jpg" alt="Herramientas de peluquería" loading="lazy"></figure>
+      <figure class="reveal"><img src="fotos/galeria-6.jpg" alt="Interior de un salón" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -346,5 +349,6 @@
 <div class="barra-movil"><a class="boton" href="#reservar" data-reservar>Reservar cita</a></div>
 
 <script src="js/app.js"></script>
+<script src="js/efectos.js"></script>
 </body>
 </html>
